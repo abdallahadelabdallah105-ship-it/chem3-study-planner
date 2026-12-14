@@ -188,15 +188,53 @@
     .prog-box {
       display: flex;
       flex-direction: column;
+      gap: 9px;
+    }
+    .prog-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .prog-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 10px;
     }
     .prog-pct { font-size: 24px; font-weight: 600; color: var(--ink); }
     .prog-sub { font-size: 13px; color: var(--ink-muted); }
+    .week-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .wk-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .wk-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+      font-weight: 500;
+    }
+    .wk-pill.wk-done {
+      border-color: var(--sage-bd);
+      color: var(--sage-ink);
+      background: var(--sage-bg);
+    }
+    .wk-pill.wk-done.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
     .prog-track {
       height: 7px;
       border-radius: 999px;
@@ -209,6 +247,12 @@
       border-radius: 999px;
       background: var(--accent);
       transition: width 260ms ease;
+    }
+    .week-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .notes-inline {
@@ -599,16 +643,20 @@
     <!-- Progress & Calm Notes Sheet -->
     <section class="summary-sheet">
       <div class="prog-box">
+        <div class="prog-top-row">
+          <span id="weekFocusLabel" style="font-size:13.5px; font-weight:600; color:var(--ink);">تقدم الأسبوع الأول</span>
+          <span id="todayBadge" class="tag blue">اليوم: 0 / 2</span>
+        </div>
         <div class="prog-head">
           <span id="progressPct" class="prog-pct mono">0%</span>
-          <span id="progressCount" class="prog-sub">0 من 76 جلسة</span>
+          <span id="progressCount" class="prog-sub">0 من 14 جلسة هذا الأسبوع</span>
         </div>
         <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
           <div id="progressFill" class="prog-fill"></div>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;" class="no-print">
-          <span class="prog-sub">تقدمك محفوظ تلقائياً على جهازك</span>
-          <button onclick="resetProgress()" class="remove-btn">تصفير الكل</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px;" class="no-print">
+          <div id="weekPills" class="week-pills" role="group" aria-label="اختيار الأسبوع"></div>
+          <button onclick="resetProgress()" class="remove-btn">تصفير</button>
         </div>
       </div>
 
@@ -824,10 +872,25 @@
     let friends = [];
     let nickname = '';
     let activeFilter = 'all';
+    let selectedWeekIdx = 0;
 
     try { checked = JSON.parse(localStorage.getItem(STORE_CHECKED) || '{}'); } catch(e) {}
     try { friends = JSON.parse(localStorage.getItem(STORE_FRIENDS) || '[]'); } catch(e) {}
     try { nickname = localStorage.getItem(STORE_NICK) || ''; } catch(e) {}
+
+    function detectCurrentWeekIdx() {
+      const today = todayISO();
+      for (let i = 0; i < WEEKS.length; i++) {
+        const days = WEEKS[i].days;
+        if (today >= days[0].iso && today <= days[days.length - 1].iso) return i;
+      }
+      if (today > WEEKS[WEEKS.length - 1].days.at(-1).iso) return WEEKS.length - 1;
+      return 0;
+    }
+    selectedWeekIdx = detectCurrentWeekIdx();
+
+    const WEEK_SHORT = ['الأسبوع 1', 'الأسبوع 2', 'الأسبوع 3', 'الأسبوع 4', 'الأسبوع 5', 'الأسبوع 6'];
+    const WEEK_TITLES = ['الأسبوع الأول', 'الأسبوع الثاني', 'الأسبوع الثالث', 'الأسبوع الرابع', 'الأسبوع الخامس', 'الأسبوع السادس'];
 
     // Theme management
     const SUN_PATH = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
@@ -846,23 +909,61 @@
       syncThemeUI();
     }
 
-    function getStats(mapObj) {
-      const total = ALL_DAYS.length * 2;
+    function getWeekStats(weekIdx, mapObj) {
+      const days = WEEKS[weekIdx].days;
+      const total = days.length * 2;
       let done = 0;
+      let daysDone = 0;
       let lastTitle = '';
-      for (const d of ALL_DAYS) {
-        if (mapObj[d.id + '_am']) { done++; lastTitle = d.date + ' — ' + d.title; }
-        if (mapObj[d.id + '_pm']) { done++; lastTitle = d.date + ' — ' + d.title; }
+      for (const d of days) {
+        const am = !!mapObj[d.id + '_am'];
+        const pm = !!mapObj[d.id + '_pm'];
+        if (am) { done++; lastTitle = d.date + ' — ' + d.title; }
+        if (pm) { done++; lastTitle = d.date + ' — ' + d.title; }
+        if (am && pm) daysDone++;
       }
-      return { done, total, pct: Math.round((done / total) * 100), lastTitle };
+      return { done, total, daysDone, totalDays: days.length, pct: Math.round((done / total) * 100), lastTitle };
+    }
+
+    function selectWeek(idx) {
+      selectedWeekIdx = idx;
+      updateProgress();
     }
 
     function updateProgress() {
-      const st = getStats(checked);
+      const st = getWeekStats(selectedWeekIdx, checked);
+      document.getElementById('weekFocusLabel').textContent = 'تقدم ' + WEEK_TITLES[selectedWeekIdx];
       document.getElementById('progressPct').textContent = st.pct + '%';
-      document.getElementById('progressCount').textContent = `${st.done} من ${st.total} جلسة`;
+      document.getElementById('progressCount').textContent = st.pct === 100
+        ? `مكتمل بالكامل (${st.done} / ${st.total})`
+        : `${st.done} من ${st.total} جلسة · ${st.daysDone} من ${st.totalDays} أيام`;
       document.getElementById('progressFill').style.width = st.pct + '%';
       document.getElementById('progressBarWrap').setAttribute('aria-valuenow', String(st.pct));
+
+      // Today's reassuring micro-progress badge
+      const today = todayISO();
+      const todayObj = ALL_DAYS.find(d => d.iso === today) || WEEKS[selectedWeekIdx].days[0];
+      const tDone = (checked[todayObj.id + '_am'] ? 1 : 0) + (checked[todayObj.id + '_pm'] ? 1 : 0);
+      const badge = document.getElementById('todayBadge');
+      if (tDone === 2) {
+        badge.className = 'tag sage';
+        badge.textContent = 'إنجاز اليوم: مكتمل ✓';
+      } else if (tDone === 1) {
+        badge.className = 'tag ochre';
+        badge.textContent = 'إنجاز اليوم: 1 / 2 · ممتاز';
+      } else {
+        badge.className = 'tag blue';
+        badge.textContent = `إنجاز اليوم: 0 / 2`;
+      }
+
+      // Week switcher pills
+      const pills = document.getElementById('weekPills');
+      pills.innerHTML = WEEKS.map((_, i) => {
+        const ws = getWeekStats(i, checked);
+        const cls = ['wk-pill', i === selectedWeekIdx ? 'active' : '', ws.pct === 100 ? 'wk-done' : ''].filter(Boolean).join(' ');
+        return `<button class="${cls}" onclick="selectWeek(${i})">${WEEK_SHORT[i]}</button>`;
+      }).join('');
+
       renderFriends();
     }
 
@@ -894,10 +995,15 @@
       const today = todayISO();
       let html = '';
 
-      for (const w of WEEKS) {
+      for (let wi = 0; wi < WEEKS.length; wi++) {
+        const w = WEEKS[wi];
         const visibleDays = w.days.filter(d => activeFilter === 'all' || d.tone === activeFilter);
         if (!visibleDays.length) continue;
-        html += `<div class="week-heading"><h2>${w.label}</h2><span>${w.sub}</span></div><div class="days-stack">`;
+        const ws = getWeekStats(wi, checked);
+        const wkPill = ws.pct === 100
+          ? `<span class="tag sage">مكتمل ✓ (${ws.done}/${ws.total})</span>`
+          : `<span class="tag ${ws.done > 0 ? 'blue' : 'ochre'} mono">${ws.done}/${ws.total} · ${ws.pct}%</span>`;
+        html += `<div class="week-heading"><div><h2>${w.label}</h2><span>${w.sub}</span></div><div class="week-meta-right">${wkPill}</div></div><div class="days-stack">`;
         for (const d of visibleDays) {
           const amDone = !!checked[d.id + '_am'];
           const pmDone = !!checked[d.id + '_pm'];
@@ -988,22 +1094,23 @@
     }
 
     function buildShareUrl() {
-      const st = getStats(checked);
+      const st = getWeekStats(selectedWeekIdx, checked);
       const name = nickname || 'طالب كيمياء خاصة';
-      const payload = encodeURIComponent(JSON.stringify({ n: name, d: st.done, t: st.total, p: st.pct, u: Date.now() }));
+      const payload = encodeURIComponent(JSON.stringify({ n: name, w: selectedWeekIdx, d: st.done, t: st.total, p: st.pct, u: Date.now() }));
       const base = window.location.origin + window.location.pathname;
       return `${base}?friend=${payload}`;
     }
 
     function copyWhatsAppText() {
-      const st = getStats(checked);
+      const st = getWeekStats(selectedWeekIdx, checked);
       const name = nickname ? `(${nickname}) ` : '';
+      const wkName = WEEK_TITLES[selectedWeekIdx];
       const url = buildShareUrl();
       const msg = [
-        `تقدمي في خطة امتحانات كيمياء خاصة ${name}:`,
+        `تقدمي في ${wkName} — خطة كيمياء خاصة ${name}:`,
         `الإنجاز: ${st.done} من ${st.total} جلسة (${st.pct}%)`,
-        st.lastTitle ? `آخر إنجاز: ${st.lastTitle}` : 'بدأت الخطة للتو!',
-        `اضغط على الرابط عشان تضيفني في لوحة التقدم وتشاركني تقدمك:`,
+        st.lastTitle ? `آخر إنجاز: ${st.lastTitle}` : 'بدأت الأسبوع للتو!',
+        `اضغط على الرابط عشان تضيفني في لوحة الأسبوع وتشاركني تقدمك:`,
         url
       ].join('\n');
       copyText(msg, 'تم نسخ رسالة الواتساب — الصقها في جروب صحابك!');
@@ -1021,44 +1128,47 @@
         const data = JSON.parse(decodeURIComponent(raw));
         if (!data || typeof data.n !== 'string' || typeof data.p !== 'number') return;
         const cleanName = data.n.slice(0, 28);
-        const idx = friends.findIndex(f => f.n === cleanName);
-        const entry = { n: cleanName, d: Number(data.d) || 0, t: Number(data.t) || 76, p: Math.min(100, Math.max(0, Number(data.p) || 0)), u: Date.now() };
+        const wk = typeof data.w === 'number' && data.w >= 0 && data.w < WEEKS.length ? data.w : selectedWeekIdx;
+        const idx = friends.findIndex(f => f.n === cleanName && (f.w ?? 0) === wk);
+        const entry = { n: cleanName, w: wk, d: Number(data.d) || 0, t: Number(data.t) || 14, p: Math.min(100, Math.max(0, Number(data.p) || 0)), u: Date.now() };
         if (idx >= 0) friends[idx] = entry;
         else friends.push(entry);
         localStorage.setItem(STORE_FRIENDS, JSON.stringify(friends));
-        document.getElementById('importText').textContent = `تمت إضافة/تحديث تقدم "${cleanName}" (${entry.p}%) في لوحة المجموعة.`;
+        document.getElementById('importText').textContent = `تمت إضافة/تحديث تقدم "${cleanName}" في ${WEEK_TITLES[wk]} (${entry.p}%).`;
         document.getElementById('importBanner').classList.add('show');
-        // Clean URL without reload
         window.history.replaceState({}, document.title, window.location.pathname);
       } catch(e) {}
     }
 
-    function removeFriend(name) {
-      friends = friends.filter(f => f.n !== name);
+    function removeFriend(name, wk) {
+      friends = friends.filter(f => !(f.n === name && (f.w ?? 0) === wk));
       try { localStorage.setItem(STORE_FRIENDS, JSON.stringify(friends)); } catch(e) {}
       renderFriends();
     }
 
     function renderFriends() {
       const box = document.getElementById('friendsList');
-      const me = getStats(checked);
+      const me = getWeekStats(selectedWeekIdx, checked);
       const list = [
-        { n: (nickname || 'أنت') + ' (جهازك)', d: me.done, t: me.total, p: me.pct, isMe: true },
+        { n: (nickname || 'أنت') + ' (جهازك)', w: selectedWeekIdx, d: me.done, t: me.total, p: me.pct, isMe: true },
         ...friends
       ].sort((a, b) => b.p - a.p);
 
-      box.innerHTML = list.map(f => `
+      box.innerHTML = list.map(f => {
+        const wkIdx = typeof f.w === 'number' ? f.w : 0;
+        const wkLbl = WEEK_SHORT[wkIdx] || 'الأسبوع 1';
+        return `
         <div class="friend-row">
           <div class="friend-top">
-            <span class="friend-name">${escapeHtml(f.n)}</span>
+            <span class="friend-name">${escapeHtml(f.n)} <span class="tag blue" style="margin-right:6px;">${wkLbl}</span></span>
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="friend-meta mono">${f.d}/${f.t} · ${f.p}%</span>
-              ${f.isMe ? '' : `<button class="remove-btn" onclick="removeFriend('${escapeAttr(f.n)}')">حذف</button>`}
+              ${f.isMe ? '' : `<button class="remove-btn" onclick="removeFriend('${escapeAttr(f.n)}', ${wkIdx})">حذف</button>`}
             </div>
           </div>
           <div class="prog-track"><div class="prog-fill" style="width:${f.p}%"></div></div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function escapeHtml(s) {
