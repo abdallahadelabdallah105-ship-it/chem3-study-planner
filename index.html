@@ -47,6 +47,14 @@
       --terra-ink: #923A27;
       --terra-bd: #EDD4CB;
 
+      --link-bg: #EAF6F8;
+      --link-ink: #0E5A6D;
+      --link-bd: #BFE2EA;
+
+      --wa-bg: #F4F1F8;
+      --wa-ink: #543E70;
+      --wa-bd: #DDD4EA;
+
       --focus-ring: rgba(44, 94, 71, 0.35);
     }
 
@@ -77,6 +85,14 @@
       --terra-bg: #2B1B18;
       --terra-ink: #F0A393;
       --terra-bd: #4B2C26;
+
+      --link-bg: #132930;
+      --link-ink: #7CD4E6;
+      --link-bd: #224854;
+
+      --wa-bg: #241E2E;
+      --wa-ink: #C8B5E8;
+      --wa-bd: #3D3150;
 
       --focus-ring: rgba(123, 196, 162, 0.4);
     }
@@ -444,6 +460,55 @@
     .day-card.tone-terra .slot-k { color: var(--terra-ink); opacity: 0.85; }
     .slot-label.done .slot-body { text-decoration: line-through; opacity: 0.55; }
 
+    /* Resource Links Row inside Day Cards */
+    .res-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .day-card.tone-terra .res-row { border-top-color: var(--terra-bd); }
+    .res-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      border: 1px solid transparent;
+      transition: opacity 140ms ease, transform 140ms ease;
+    }
+    .res-drive {
+      background: var(--link-bg);
+      color: var(--link-ink);
+      border-color: var(--link-bd);
+      text-decoration: none;
+    }
+    .res-drive:hover {
+      opacity: 0.88;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .res-wa {
+      background: var(--wa-bg);
+      color: var(--wa-ink);
+      border-color: var(--wa-bd);
+    }
+    .res-ico { width: 13px; height: 13px; flex-shrink: 0; }
+    .legend-key {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
     /* Table View */
     .table-sheet {
       background: var(--surface);
@@ -662,12 +727,16 @@
 
       <div class="notes-inline">
         <div class="note-item">
-          <h2>عبور أسبوع 3 و 4 يناير بهدوء</h2>
-          <p>تجهيز النانو و4 محاضرات <bdi>Micro</bdi> مبكراً و4 ملفات <bdi>Catalysis</bdi> يومي <bdi>24–25/12</bdi> يحوّل أيام نهاية ديسمبر لمراجعة فقط.</p>
+          <h2>روابط مباشرة للملفات وتنبيهات الدفعة</h2>
+          <p>تجنباً للبحث الطويل: الملفات الملوّنة بالتركواز تفتح مباشرة من الدرايف بضغطة واحدة، والشارات البنفسجية توضّح تاريخ الملف أو التنبيه على جروب الواتساب.</p>
+          <div class="legend-key">
+            <span class="res-chip res-drive" style="pointer-events:none; padding:2px 8px; font-size:11.5px;">رابط درايف مباشر</span>
+            <span class="res-chip res-wa" style="padding:2px 8px; font-size:11.5px;">موجود على جروب الدفعة + التاريخ</span>
+          </div>
         </div>
         <div class="note-item">
-          <h2>مرونة شيتات الدكاترة</h2>
-          <p>لو نزل شيت <bdi>Micro Analysis</bdi> أو <bdi>Physical Organic</bdi> تكتفي به وتكسب الساعات المتوفرة للراحة والمراجعة الخفيفة.</p>
+          <h2>اختصارات الدكاترة ومرونة الشيتات</h2>
+          <p>في <bdi>Physical Organic</bdi> ذاكر ملفات الدكتورة المختصرة بخط اليد (<bdi>Lec 4-1 &amp; 4-2</bdi> للمقالي و<bdi>Lec 8</bdi> أسئلة محلولة)، وفي <bdi>Kinetics</bdi> المحاضرة الأخيرة عليها 10 درجات + مقالي.</p>
         </div>
       </div>
     </section>
@@ -769,7 +838,7 @@
           { id:"d04", iso:"2026-12-17", date:"17 DEC", day:"الخميس", tone:"sage", tag:"منهج أساسي", title:"Spectro II (1–2)", am:"محاضرة 1 + ملخص رحمة خالد + فيديو الشرح عند الحاجة", pm:"محاضرة 2 + تثبيت القوانين الأساسية بأسلوب هادئ" },
           { id:"d05", iso:"2026-12-18", date:"18 DEC", day:"الجمعة", tone:"sage", tag:"منهج أساسي", title:"Spectro II (3–5)", am:"محاضرة 3 + محاضرة 4 مع تدوين أهم المقارنات", pm:"النصف الأول من محاضرة 5 + مراجعة خفيفة لما سبق" },
           { id:"d06", iso:"2026-12-19", date:"19 DEC", day:"السبت", tone:"sage", tag:"منهج أساسي", title:"Spectro II (5–7)", am:"إنهاء محاضرة 5 + محاضرة 6 بالكامل", pm:"محاضرة 7 + ورقة واحدة مجمّعة لكل القوانين والأجهزة" },
-          { id:"d07", iso:"2026-12-20", date:"20 DEC", day:"الأحد", tone:"sage", tag:"شبه جاهزة", title:"Chemical Kinetics (تقفيل)", am:"إنهاء آخر محاضرة أو اثنتين (Complex & Enzymatic + Lec 6)", pm:"مراجعة مرتّبة من ملخص Ali Zahran + قوانين الرتب" }
+          { id:"d07", iso:"2026-12-20", date:"20 DEC", day:"الأحد", tone:"sage", tag:"شبه جاهزة", title:"Chemical Kinetics (تقفيل)", am:"إنهاء المحاضرة الأخيرة بتركيز (عليها 10 درجات كاملة + مسألة المقالي!)", pm:"مراجعة مرتّبة من ملخص Ali Zahran + قوانين الرتب" }
         ]
       },
       {
@@ -781,7 +850,7 @@
           { id:"d10", iso:"2026-12-23", date:"23 DEC", day:"الأربعاء", tone:"terra", tag:"يوم امتحان", title:"Kinetics + Spectro II", am:"09:00 Kinetics ثم 10:00 Spectro II (راجع لجنتك على ابن الهيثم)", pm:"راحة كاملة بعد العودة — نوم وفصلان تام بدون أي مذاكرة" },
           { id:"d11", iso:"2026-12-24", date:"24 DEC", day:"الخميس", tone:"blue", tag:"تجهيز مسبق", title:"Catalysis (1–2)", am:"Lec 1 Intro + Ch1 Part 2 + Ch2 Homogeneous Catalysis", pm:"حل VT-Quiz 1 & 2 المحلولة + مساء هادئ" },
           { id:"d12", iso:"2026-12-25", date:"25 DEC", day:"الجمعة", tone:"sage", tag:"انتقال سلس", title:"Catalysis (3) + Physical Organic (1)", am:"Catalysis Lec 3 Heterogeneous + VT-Quiz 3 (4/6 جاهز)", pm:"بدء هادئ لـ Physical Organic: محاضرة 1 (ملف د. حنان)" },
-          { id:"d13", iso:"2026-12-26", date:"26 DEC", day:"السبت", tone:"sage", tag:"منهج أساسي", title:"Physical Organic (2–4)", am:"محاضرة 2 و 3 + Mechanisms 1–4 AA", pm:"Lecture 4-1 & 4-2 مع الفيديوهات (أو الشيت لو نزل)" },
+          { id:"d13", iso:"2026-12-26", date:"26 DEC", day:"السبت", tone:"sage", tag:"منهج أساسي", title:"Physical Organic (2–4 · مقالي)", am:"محاضرة 2 و 3 + Mechanisms 1–4 AA (من ملفات الدكتورة المختصرة فقط)", pm:"Lecture 4-1 & 4-2 بأقصى تركيز — الدكتورة أكدت أهميتهما للمقالي!" },
           { id:"d14", iso:"2026-12-27", date:"27 DEC", day:"الأحد", tone:"sage", tag:"منهج أساسي", title:"Physical Organic (5–6)", am:"محاضرة 5 (فيديوهات Lec5) + تثبيت المعادلات", pm:"محاضرة 6 (lec6.mp4) + تدريب خفيف على الميكانيزمات" }
         ]
       },
@@ -789,7 +858,7 @@
         label: "الأسبوع الثالث · 28 ديسمبر – 3 يناير 2027",
         sub: "إنهاء Physical Organic باريحية، وعبور يومي Catalysis و Micro Analysis بهدوء تام",
         days: [
-          { id:"d15", iso:"2026-12-28", date:"28 DEC", day:"الإثنين", tone:"sage", tag:"منهج أساسي", title:"Physical Organic (7–8)", am:"محاضرة 7 (lec7.mp4) + محاضرة 8 بالكامل", pm:"تجميع الميكانيزمات في خريطة هادئة + مساحة راحة مساءً" },
+          { id:"d15", iso:"2026-12-28", date:"28 DEC", day:"الإثنين", tone:"sage", tag:"منهج أساسي", title:"Physical Organic (7–8 · أسئلة محلولة)", am:"محاضرة 7 + محاضرة 8 (الدكتورة أكدت مذاكرة أسئلة Lec 8 المحلولة كويس جداً!)", pm:"تجميع الميكانيزمات من ملفات خط اليد المختصرة + مساحة راحة مساءً" },
           { id:"d16", iso:"2026-12-29", date:"29 DEC", day:"الثلاثاء", tone:"ochre", tag:"ليلة الامتحان", title:"Physical Organic — مراجعة", am:"مراجعة شاملة للمحاضرات 1–8 أو شيت الدكتورة لو نزل", pm:"حل أسئلة سنوات سابقة + نوم بدري" },
           { id:"d17", iso:"2026-12-30", date:"30 DEC", day:"الأربعاء", tone:"terra", tag:"يوم امتحان", title:"Physical Organic Chemistry", am:"مراجعة صباحية خفيفة حتى 12:30 ظ (الامتحان عصراً)", pm:"03:00 – 04:00 م (مبنى الكيمياء) ثم راحة مسائية", pmExam:true },
           { id:"d18", iso:"2026-12-31", date:"31 DEC", day:"الخميس", tone:"sage", tag:"استكمال", title:"Micro (5–6) + Catalysis (4–5)", am:"Micro محاضرة 5 و 6 + Kjeldahl (أو شيت الدكتور لو نزل)", pm:"Catalysis Heterogeneous II + Enzyme Lec 5 (كلاهما مكتمل)" },
@@ -835,6 +904,236 @@
       }
     ];
 
+    const F = id => `https://drive.google.com/file/d/${id}/view`;
+    const D = id => `https://drive.google.com/drive/folders/${id}`;
+
+    const DAY_RESOURCES = {
+      d01: {
+        drive: [
+          { t: 'Nanomaterials 2025', u: F('1BvEZoIzJf2zHtZEQY5az1_qXj77GzwfU') },
+          { t: 'ملخصات Ali Zahran', u: D('12J61frCy72I8C5hlU7O5JpgtHiU0cfh_') },
+          { t: 'ملخصات Tamem', u: D('1r5uzhoMLicXieycxNSntJOEBiCR4H-zl') },
+          { t: 'فيديوهات XRD & XRF', u: D('1lSbjukPkKqlNrrKubVQkdClZr3xUU0sI') }
+        ],
+        wa: ['جروب Nanotechnology · 04/11/2026 (Nanoscience lec.1–5.pdf)', 'جروب Nano · 13/12/2026 (Nano-Shortlist.pdf)']
+      },
+      d02: {
+        drive: [
+          { t: 'Micro Lec 1', u: F('1DBoHa8VNBiLQILGtMcQbt3HN-Nge8Mss') },
+          { t: 'Micro Lec 2', u: F('1AF0Ah7ESZ_CoPI_DrwLKjlfSNbhbk2RD') }
+        ],
+        wa: ['جروب الدفعة PDF · 16/11/2026 (نسخ PDF للمحاضرات 1–4)']
+      },
+      d03: {
+        drive: [
+          { t: 'Micro Lec 3', u: F('1LrMdC73qYJ9ahFiBuCMoVkZ5JxWDUR8C') },
+          { t: 'مجلد Micro Lec 4', u: D('1QK03XPSmbETySrs371A2_levQKrJvzR5') }
+        ]
+      },
+      d04: {
+        drive: [
+          { t: 'Spectro Lec 1', u: F('1b6Ia4ITDuagQbsKvMTpOqmKT2MAtLLdY') },
+          { t: 'Spectro Lec 2', u: F('14mdfuhrABSLjVw16xOeV9YQHFHKxqj11') },
+          { t: 'ملخصات رحمة خالد', u: D('1kg5jV6uDAJ_S15mQGIk_NaAGc5XCYBhB') },
+          { t: 'فيديوهات Spectro', u: D('1Ojm_wA7spsME_LXHKzChGVCzL6jRbZqf') }
+        ]
+      },
+      d05: {
+        drive: [
+          { t: 'Spectro Lec 3', u: F('16YhUcC40fjEE-kyvRM_W7vCuDOVODA6_') },
+          { t: 'Spectro Lec 4', u: F('1EY6ItIXuUdN6k1YTp517a_P8BTnu5PCN') },
+          { t: 'Spectro Lec 5', u: F('1t6uTM5ERZJFjAEoTE2OyyrGuxWE7dbv8') }
+        ]
+      },
+      d06: {
+        drive: [
+          { t: 'Spectro Lec 5', u: F('1t6uTM5ERZJFjAEoTE2OyyrGuxWE7dbv8') },
+          { t: 'Spectro Lec 6', u: F('15Bm4gfvkeMte0DK27ywm7Jy51BtpH0tt') },
+          { t: 'Spectro Lec 7', u: F('11bMoK3Ic6haov6p5Y9tPKKvLXaZwxj8h') }
+        ]
+      },
+      d07: {
+        drive: [
+          { t: 'محاضرات Kinetics', u: D('1lQyOrb2nzoS52Wm4qBYFOeacTGhh-1RV') },
+          { t: 'ملخصات Kinetics', u: D('1bJzIc_T6x8qf8rysNkJptuSMDaVEPqQ-') },
+          { t: 'مجلد علي زهران والامتحانات', u: D('14HOEEiNudcclYbvUhsrGfMM9WnrZ0n9K') }
+        ],
+        wa: ['جروب Kinetics · 27/11/2026 (المحاضرة الأخيرة = 10 درجات + مقالي)']
+      },
+      d08: {
+        drive: [
+          { t: 'ميد السنادي 2026', u: D('1OQGkTdOJzadBvCGqOt9XOI8Xl59OtPSy') },
+          { t: 'امتحانات Spectro', u: D('1GVX_7ZseAXu_NFn6wQO7Q2YsEyzmRKSq') },
+          { t: 'كتاب Spectro', u: D('1F_F-Yx97NyF_bNd8WGLBWjUxwEHA0EGo') }
+        ],
+        wa: ['جروب الدفعة PDF · 05/12/2026 (بنك MCQ: AAS, AES, AFS, IR)']
+      },
+      d09: {
+        drive: [
+          { t: 'فاينال Kinetics + الكبسولة', u: D('14HOEEiNudcclYbvUhsrGfMM9WnrZ0n9K') },
+          { t: 'ملخصات Spectro', u: D('1kg5jV6uDAJ_S15mQGIk_NaAGc5XCYBhB') }
+        ]
+      },
+      d11: {
+        drive: [
+          { t: 'Catalysis Lec 1', u: F('1sRlzflylmgjenCD3xCWHErkR5mKBJg8y') },
+          { t: 'Ch1 Part 2', u: F('1zjgpKbG9t0KVtqPXsAHzgossZmNUNyjc') },
+          { t: 'Ch2 Homogeneous', u: F('13MQ4uJ2i8JjI7eIXIXXNvHO2tTn61AJ7') },
+          { t: 'فيديوهات Catalysis', u: D('1jmRRy30dfYTEaqOhTjFtC5YMhR4UkqtH') }
+        ]
+      },
+      d12: {
+        drive: [
+          { t: 'Catalysis Lec 3 Hetero', u: F('1inIQsJiYn_vaZjneNxOToEG0QiuMYlKE') },
+          { t: 'PhysOrg Lec 1–3 (د. حنان)', u: F('1D1dcoC0cPa0IiSqQOOGmz5Lhot2tZyjj') }
+        ]
+      },
+      d13: {
+        drive: [
+          { t: 'PhysOrg Lec 1–3', u: F('1D1dcoC0cPa0IiSqQOOGmz5Lhot2tZyjj') },
+          { t: 'Mechanisms 1–4 AA', u: F('18a0GqVciSAkaoJhD4p-pUWj3hLfNd49g') },
+          { t: 'مجلد المحاضرات (Lec 4-1 & 4-2)', u: D('1yLoVAV5nDHi0xc9t9-7ulWpcia4x2klX') },
+          { t: 'فيديوهات PhysOrg', u: D('1me2plHDgJzfsdziAyiA3_shKljIFOy-O') }
+        ],
+        wa: ['جروب الدفعة PDF · 12/12/2026 (ملف Lec 4-1 & 4-2 + 3 فويس نوتس للدكتورة)']
+      },
+      d14: {
+        drive: [
+          { t: 'مجلد المحاضرات (5–8 بخط اليد)', u: D('1yLoVAV5nDHi0xc9t9-7ulWpcia4x2klX') },
+          { t: 'PhysOrg Lec 5', u: F('1jDE5xCZHaS4_fsSFSzaVm_sGr3p5VMf-') },
+          { t: 'PhysOrg Lec 6', u: F('1BTHaEr9zHEQuwMQ5HqUDMeNMhpe-9FXS') }
+        ]
+      },
+      d15: {
+        drive: [
+          { t: 'مجلد المحاضرات (5–8 بخط اليد)', u: D('1yLoVAV5nDHi0xc9t9-7ulWpcia4x2klX') },
+          { t: 'PhysOrg Lec 7', u: F('1UxcvEy59u8obJLNAfIPS6eFGsc-PAwxv') },
+          { t: 'PhysOrg Lec 8', u: F('1EeNPIIqZzxFemw6IBLA0jyx5ukdbbnXI') }
+        ],
+        wa: ['جروب الدفعة PDF · 12/12/2026 (تأكيد الدكتورة على أسئلة Lec 8 المحلولة)']
+      },
+      d16: {
+        drive: [{ t: 'سنوات سابقة PhysOrg', u: D('1rfo8bb2SWogs8T6bPst8EOu0LGfB7Fws') }]
+      },
+      d18: {
+        drive: [
+          { t: 'Micro Lec 5 (PDF)', u: F('1nq8EJSrRYGIYULgs0-q-qabTIQEKusfw') },
+          { t: 'مجلد Micro (يشمل Lec 6)', u: D('11RI0lbGtwLJP-_gh61nGqrzbw-8Ola3k') },
+          { t: 'Catalysis Hetero Pt2', u: F('1cKnoe-xVhyZXMhjLzsm-IGs4oLuNgGsh') },
+          { t: 'Catalysis Enzyme Lec 5', u: F('1KmKzV31FnOGfYv0UPPr7v5bvT-3MYuDE') }
+        ],
+        wa: ['جروب الدفعة PDF · 16/11/2026 (لينك جروب Micro المنفصل لمتابعة أي شيت)']
+      },
+      d19: {
+        drive: [
+          { t: 'Micro (Revision + Final 2024)', u: D('1OZPjKfZqrOE11QuODGRaK7QKVxGwoTyw') },
+          { t: 'ملخصات Nano', u: D('11EVavGuOCftSeuJ44bEORlKmt3DglHmr') }
+        ]
+      },
+      d20: {
+        drive: [
+          { t: 'Catalysis (VT-Quiz + Final 2025)', u: D('1hLDd-iR5OFjpRnAaK9Bye77PReLkuv8R') },
+          { t: 'سنوات سابقة Micro', u: D('1OZPjKfZqrOE11QuODGRaK7QKVxGwoTyw') }
+        ]
+      },
+      d23: {
+        drive: [
+          { t: 'Transition Lec 1', u: F('1t1psN52iqxVcUJ7xVIu5QKbFS-Ssw_Vv') },
+          { t: 'VBT Part 1', u: F('1dyS0yfYyJkc3WzYiT3qCaSUhfG8p_nW2RXf3SNcGtfI') },
+          { t: 'VBT Part 2', u: F('1vE3GIFZISZ5iqNTNTBzLQuQ4nyx8Liv2Y4hfMNvif1o') },
+          { t: 'Board 1', u: F('116CAJJyQCUHn1LIlPP21n3P3IF98dOIF') },
+          { t: 'Board 2', u: F('1eGep3kT0hUivdP_Y0iRF-FgS2vgJoApA') }
+        ]
+      },
+      d24: {
+        drive: [
+          { t: 'CFT Part 1', u: F('1-hp751ZTnFDOPQL6F5Np81IDCRLRLgK5zP70nfrzyi4') },
+          { t: 'CFT Part 2', u: F('17HlIL0OwIOExVYAw6r3dICAsxz7IWOcfPQanURxUdQs') },
+          { t: 'Colors of Metals', u: F('1yauKisuyXYO_z6WZBNYOYEqwFEhBHKTJ') },
+          { t: 'Spectrochemical Series', u: F('1Suj7dEMvefWwSZzJnMr11nx1UfuZUWzb') }
+        ]
+      },
+      d25: {
+        drive: [
+          { t: 'Scandium', u: F('1jQQgCKuM_Gsdsd9U6wzfQqRmDWOGdXOP') },
+          { t: 'Vanadium', u: F('1Hye5M9LmHGasFYclxRkX1ORXiCDB4GXQ') },
+          { t: 'Chromium', u: F('1aHFsjDDXP_x_F-bIaLdaJmwV2u4jHPpf') },
+          { t: 'Iron', u: F('122INXIfJo-j4D59uP5ILN3_0mhe9S_wK') },
+          { t: 'Trans Effect', u: F('1bxbAVYgFynkyE0OFfmfs4azmxFkQzUnM') }
+        ]
+      },
+      d26: {
+        drive: [
+          { t: 'محاضرات Bio (Proteins)', u: D('1d_jzqHNqVzwXH3aqgOpn_Ee591L3Q3eK') },
+          { t: 'امتحانات وملخصات Transition', u: D('1Q2W55UzY2kOvqUOOl8C7JDQD5J1y2iJo') }
+        ]
+      },
+      d27: {
+        drive: [
+          { t: 'ملفات الفاينال Transition', u: D('1XSenIlTqmzksarTLQIDiUgIg9vpXlcxH') },
+          { t: 'كتاب Transition', u: F('12rvoRf9dvp1-BRqnAVlNOFmvYkte61_A') }
+        ]
+      },
+      d28: {
+        drive: [{ t: 'محاضرات Bio (Lec 2 CHO)', u: D('1d_jzqHNqVzwXH3aqgOpn_Ee591L3Q3eK') }]
+      },
+      d29: {
+        drive: [
+          { t: 'محاضرات Bio (Lipids & Vitamins)', u: D('1d_jzqHNqVzwXH3aqgOpn_Ee591L3Q3eK') },
+          { t: 'مجلد Bio (MCQs + الكتاب)', u: D('12GgbfIuV4YEVCI17oHpXYR-nHxcH_PQu') }
+        ],
+        wa: ['جروب الدفعة CHAT · 13/12/2026 (تأكيد أن الفيتامينات آخر محاضرة)']
+      },
+      d30: {
+        drive: [{ t: 'امتحانات Bio (2019–2024 + Robin MCQs)', u: D('12GgbfIuV4YEVCI17oHpXYR-nHxcH_PQu') }]
+      },
+      d32: {
+        drive: [
+          { t: 'Carbohydrate Stereo', u: F('1ymbXgJ1Ygw4vcyUIZmm6zyxqymOyGw2D') },
+          { t: 'Stereochemistry Reactions', u: F('1lPAQUsc7dxv5BHg0yFGMWAiadCdtrGJp') },
+          { t: 'Conformation 2', u: F('1CVkJaaKkH3IhU7nRBsmGUt_D6IdcPGR2') }
+        ],
+        wa: ['جروب الدفعة PDF · 11/11/2026 (شجرة السكر السداسي C6H12O6 للفاينل)']
+      },
+      d33: {
+        drive: [{ t: 'Effective planning final.pdf', u: F('14JxqKd6Y9d1XL_SB0P_syYrUT0XarJFX') }]
+      },
+      d34: {
+        drive: [{ t: 'Effective planning final.pdf', u: F('14JxqKd6Y9d1XL_SB0P_syYrUT0XarJFX') }]
+      },
+      d36: {
+        drive: [
+          { t: 'مجلد Stereo (Lec 1–2 + Optical)', u: D('1GiGk9yTjMMjhcW12QwKxGG_4qzNgMWOq') },
+          { t: 'Conformation 1', u: F('1e1KrLvs6VXtN-x3uyd4pZqfGQ0rbyTay') },
+          { t: 'Conformation 2', u: F('1CVkJaaKkH3IhU7nRBsmGUt_D6IdcPGR2') }
+        ]
+      },
+      d37: {
+        drive: [
+          { t: 'Stereochemistry Reactions', u: F('1lPAQUsc7dxv5BHg0yFGMWAiadCdtrGJp') },
+          { t: 'Carbohydrate Stereo', u: F('1ymbXgJ1Ygw4vcyUIZmm6zyxqymOyGw2D') },
+          { t: 'امتحانات Stereo', u: D('1UUJfj1bWbebX2YVdGOmC-Iur4CkitME0') }
+        ]
+      }
+    };
+
+    const EXT_ICO = '<svg class="res-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+    const MSG_ICO = '<svg class="res-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+
+    function renderDayResources(dayId) {
+      const res = DAY_RESOURCES[dayId];
+      if (!res) return '';
+      const chips = [];
+      for (const item of (res.drive || [])) {
+        chips.push(`<a class="res-chip res-drive" href="${item.u}" target="_blank" rel="noopener">${EXT_ICO}<span>${item.t}</span></a>`);
+      }
+      for (const note of (res.wa || [])) {
+        chips.push(`<span class="res-chip res-wa">${MSG_ICO}<span>${note}</span></span>`);
+      }
+      if (!chips.length) return '';
+      return `<div class="res-row no-print">${chips.join('')}</div>`;
+    }
+
     const ALL_DAYS = WEEKS.flatMap(w => w.days);
 
     const EXAMS = [
@@ -851,16 +1150,16 @@
     ];
 
     const GUIDES = [
-      { code:"Chm3105", name:"Chemical Kinetics", body:"المتبقي: Complex & Enzymatic + Lec 6 · الملخصات: Ali Zahran Guide + الكبسولة · الحل: Final 2024 + Midterms V2" },
-      { code:"Chm3101", name:"Spectrophotometric Analysis II", body:"المحاضرات: lecture 1 → 7 + فيديوهات Lec1–6 · الملخصات: رحمة خالد (1–3) · الحل: Midterm 2026 Questions" },
-      { code:"Chm3113", name:"Physical Organic Chemistry", body:"المحاضرات: lecture 1–3 (د. حنان) + 4-1 & 4-2 + 5–8 + Mechanisms AA · (لو الدكتورة نزّلت شيت نكتفي به)" },
+      { code:"Chm3105", name:"Chemical Kinetics", body:"تنبيه الدكتور: المحاضرة الأخيرة عليها 10 درجات + احتمال كبير سؤال المقالي منها · الملخصات: Ali Zahran Guide + الكبسولة · الحل: Final 2024 + Midterms V2" },
+      { code:"Chm3101", name:"Spectrophotometric Analysis II", body:"المحاضرات: lecture 1 → 7 + فيديوهات Lec1–6 · الملخصات: رحمة خالد (1–3) · الحل: أسئلة MCQ (AAS/AES/AFS/IR) بجروب الـ PDF (05/12) + Midterm 2026" },
+      { code:"Chm3113", name:"Physical Organic Chemistry", body:"كلام الدكتورة (12/12): ذاكر ملفاتها المختصرة بخط اليد بدل الكتاب! ركّز جداً على Lecture 4-1 & 4-2 (مقالي) والأسئلة المحلولة في Lecture 8 + اسمع الـ 3 فويس نوتس" },
       { code:"Chm3107", name:"Catalysis", body:"الملفات: Lec 1 + Ch1 Pt2 + Ch2 Homo + Lec 3 Hetero + Pt2 + Lec 5 Enzyme · الحل: VT-Quiz 1–5 + Final 2025" },
-      { code:"Chm3123", name:"Micro Analysis", body:"المحاضرات: lecture 1 → 6 (PPTX) + Kjeldahl · المراجعة: Revision micro.pdf + Final 2024 · (لو نزل شيت نكتفي به)" },
-      { code:"Chm2115", name:"Nanoscience & Nanotechnology", body:"أول 2–3 محاضرات جاهزين · المتبقي + فيديوهات XRD/XRF + ملخصات Ali Zahran & Tamem" },
-      { code:"Chm3103", name:"Transition Elements I", body:"الفيديوهات: Lec1 + VBT (1&2) + CFT (1&2) + Groups · الأوراق: Board 1–6 + Colors + Spectrochemical + Trans Effect" },
-      { code:"BCh3109", name:"Biochemistry I", body:"4 محاضرات فقط (مؤكدة): Proteins (2 parts) + CHO + Lipids + Vitamins + chain api · الحل: Finals 2021–2024 + MCQs" },
+      { code:"Chm3123", name:"Micro Analysis", body:"المحاضرات: lecture 1 → 6 (PPTX) + Kjeldahl · المراجعة: Revision micro.pdf + Final 2024 · راجع جروب المادة المنفصل (د. علاء) لأي شيت جديد" },
+      { code:"Chm2115", name:"Nanoscience & Nanotechnology", body:"ملف مجمّع على جروب Nanotechnology: Nanoscience lec.1,2,3,4,5.pdf + فيديوهات XRD/XRF + ملخصات Ali Zahran & Tamem" },
+      { code:"Chm3103", name:"Transition Elements I", body:"تنبيه: متوقع كويز ترانزيشن آخر الأسبوع · الفيديوهات: Lec1 + VBT (1&2) + CFT (1&2) + Groups · الأوراق: Board 1–6 + Colors + Spectrochemical + Trans Effect" },
+      { code:"BCh3109", name:"Biochemistry I", body:"4 محاضرات فقط (مؤكدة · آخرها الفيتامينات): Proteins (2 parts) + CHO + Lipids + Vitamins + chain api · الحل: Finals 2021–2024 + MCQs" },
       { code:"Fre3131", name:"Effective Planning", body:"ملف نهائي واحد على درايف الدفعة: Effective planning final.pdf (651 KB)" },
-      { code:"Chm3111", name:"Stereochemistry", body:"المحاضرات: Intro + Config/Geom + Optical + Conformation 1&2 + Carb Stereo + Reactions + ميدتيرمات سابقة" }
+      { code:"Chm3111", name:"Stereochemistry", body:"تنبيه الفاينل: شجرة السكر السداسي C6H12O6 (64 نوع) هييجي مركب وتسمّيه · المحاضرات: Intro + Config/Geom + Optical + Conformation 1&2 + Carb Stereo + Reactions" }
     ];
 
     const STORE_CHECKED = 'chem3_shared_checked_v1';
@@ -1030,6 +1329,7 @@
                   <span class="slot-body"><span class="slot-k">${pmLbl}</span>${d.pm}</span>
                 </label>
               </div>
+              ${renderDayResources(d.id)}
             </article>`;
         }
         html += `</div>`;
