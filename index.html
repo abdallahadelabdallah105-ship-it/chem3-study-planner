@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>خطة مذاكرة امتحانات الترم الأول — كيمياء خاصة (الفرقة الثالثة)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('chem3_theme_v1');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #F9F8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F2F0EA;
+      --ink: #1F2933;
+      --ink-soft: #4B5763;
+      --ink-muted: #5A6775;
+      --border: #E5E2DA;
+      --border-strong: #CFCBC1;
+      --accent: #2C5E47;
+      --accent-fg: #FFFFFF;
+
+      --sage-bg: #F2F7F4;
+      --sage-ink: #25533E;
+      --sage-bd: #D3E5DA;
+
+      --blue-bg: #F0F5FA;
+      --blue-ink: #254A75;
+      --blue-bd: #D1E0EF;
+
+      --ochre-bg: #FBF7EE;
+      --ochre-ink: #7F5215;
+      --ochre-bd: #EAE0C7;
+
+      --terra-bg: #FDF3F0;
+      --terra-ink: #923A27;
+      --terra-bd: #EDD4CB;
+
+      --focus-ring: rgba(44, 94, 71, 0.35);
+    }
+
+    [data-theme="dark"] {
+      --bg: #121518;
+      --surface: #1A1F24;
+      --surface-soft: #222830;
+      --ink: #EDF1F5;
+      --ink-soft: #B8C3CE;
+      --ink-muted: #98A5B3;
+      --border: #2B333C;
+      --border-strong: #3B4652;
+      --accent: #7BC4A2;
+      --accent-fg: #102018;
+
+      --sage-bg: #172720;
+      --sage-ink: #8CD3B0;
+      --sage-bd: #254033;
+
+      --blue-bg: #16222E;
+      --blue-ink: #8EC0F0;
+      --blue-bd: #24394E;
+
+      --ochre-bg: #292215;
+      --ochre-ink: #E5C07B;
+      --ochre-bd: #443822;
+
+      --terra-bg: #2B1B18;
+      --terra-ink: #F0A393;
+      --terra-bd: #4B2C26;
+
+      --focus-ring: rgba(123, 196, 162, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    button, input { font-family: inherit; color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 24px;
+    }
+    .brand h1 {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-top: 6px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover { background: var(--surface-soft); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+
+    .icon-svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Progress Summary Strip */
+    .summary-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.1fr 2fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .prog-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .prog-pct { font-size: 24px; font-weight: 600; color: var(--ink); }
+    .prog-sub { font-size: 13px; color: var(--ink-muted); }
+    .prog-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 260ms ease;
+    }
+
+    .notes-inline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 22px;
+      border-right: 1px solid var(--border);
+      padding-right: 22px;
+    }
+    .note-item h2 {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .note-item p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* Navigation Tabs & Filters */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      padding: 8px 15px;
+      min-height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .flt-btn {
+      padding: 5px 12px;
+      min-height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .flt-btn.active {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--surface);
+      font-weight: 500;
+    }
+
+    /* Tag Pills */
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag.sage  { background: var(--sage-bg);  color: var(--sage-ink);  border-color: var(--sage-bd); }
+    .tag.blue  { background: var(--blue-bg);  color: var(--blue-ink);  border-color: var(--blue-bd); }
+    .tag.ochre { background: var(--ochre-bg); color: var(--ochre-ink); border-color: var(--ochre-bd); }
+    .tag.terra { background: var(--terra-bg); color: var(--terra-ink); border-color: var(--terra-bd); }
+
+    /* Week Section & Day Cards */
+    .week-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin: 26px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .week-heading:first-child { margin-top: 4px; }
+    .week-heading h2 { font-size: 16px; font-weight: 600; }
+    .week-heading span { font-size: 13px; color: var(--ink-muted); }
+
+    .days-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 18px;
+      transition: border-color 140ms ease;
+    }
+    .day-card.tone-terra {
+      background: var(--terra-bg);
+      border-color: var(--terra-bd);
+    }
+    .day-card.is-today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-card.tone-terra .day-header { border-bottom-color: var(--terra-bd); }
+
+    .day-ident {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .day-date-lbl {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .day-card.tone-terra .day-date-lbl { color: var(--terra-ink); }
+    .day-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .day-card.tone-terra .day-title { color: var(--terra-ink); }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 24px;
+    }
+
+    .slot-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 2px;
+    }
+    .slot-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .slot-body { font-size: 13.8px; color: var(--ink-soft); line-height: 1.6; }
+    .day-card.tone-terra .slot-body { color: var(--terra-ink); }
+    .slot-k {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .day-card.tone-terra .slot-k { color: var(--terra-ink); opacity: 0.85; }
+    .slot-label.done .slot-body { text-decoration: line-through; opacity: 0.55; }
+
+    /* Table View */
+    .table-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      margin-bottom: 22px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 13.5px;
+    }
+    th {
+      text-align: right;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Drive Cards */
+    .drive-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 18px;
+    }
+    .guide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .guide-top h3 { font-size: 14.5px; font-weight: 600; }
+    .guide-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.65; }
+
+    /* Study Circle / Friends Sharing */
+    .circle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .panel h2 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .panel .desc { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 16px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 14px;
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .toast {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--sage-ink);
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-bd);
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    .friend-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .friend-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .friend-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+    .friend-name { font-size: 14px; font-weight: 600; }
+    .friend-meta { font-size: 12.5px; color: var(--ink-muted); }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .remove-btn:hover { color: var(--terra-ink); }
+
+    .banner-import {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-bd);
+      color: var(--blue-ink);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+    .banner-import.show { display: flex; }
+
+    .hidden { display: none !important; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 820px) {
+      .summary-sheet { grid-template-columns: 1fr; }
+      .notes-inline { border-right: none; padding-right: 0; border-top: 1px solid var(--border); padding-top: 16px; grid-template-columns: 1fr; }
+      .slots-grid, .guides-grid, .circle-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Friend Shared Progress Arrival Banner -->
+    <div id="importBanner" class="banner-import no-print">
+      <span id="importText"></span>
+      <button class="btn" onclick="switchTab('circle'); document.getElementById('importBanner').classList.remove('show');">عرض لوحة الأصدقاء</button>
+    </div>
+
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <h1>خطة مذاكرة امتحانات الترم الأول</h1>
+        <p>كيمياء خاصة · الفرقة الثالثة · جامعة حلوان · <span class="mono">14 DEC 2026 → 20 JAN 2027</span></p>
+      </div>
+      <div class="top-actions no-print">
+        <a href="./Helwan_Chem3_Calm_Study_Planner.pdf" download class="btn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>نسخة PDF (4 صفحات)</span>
+        </a>
+        <button id="themeToggle" class="btn" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
+          <svg id="themeIcon" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <span id="themeLabel">الوضع الليلي</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress & Calm Notes Sheet -->
+    <section class="summary-sheet">
+      <div class="prog-box">
+        <div class="prog-head">
+          <span id="progressPct" class="prog-pct mono">0%</span>
+          <span id="progressCount" class="prog-sub">0 من 76 جلسة</span>
+        </div>
+        <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+          <div id="progressFill" class="prog-fill"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;" class="no-print">
+          <span class="prog-sub">تقدمك محفوظ تلقائياً على جهازك</span>
+          <button onclick="resetProgress()" class="remove-btn">تصفير الكل</button>
+        </div>
+      </div>
+
+      <div class="notes-inline">
+        <div class="note-item">
+          <h2>عبور أسبوع 3 و 4 يناير بهدوء</h2>
+          <p>تجهيز النانو و4 محاضرات <bdi>Micro</bdi> مبكراً و4 ملفات <bdi>Catalysis</bdi> يومي <bdi>24–25/12</bdi> يحوّل أيام نهاية ديسمبر لمراجعة فقط.</p>
+        </div>
+        <div class="note-item">
+          <h2>مرونة شيتات الدكاترة</h2>
+          <p>لو نزل شيت <bdi>Micro Analysis</bdi> أو <bdi>Physical Organic</bdi> تكتفي به وتكسب الساعات المتوفرة للراحة والمراجعة الخفيفة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs & Filters -->
+    <div class="controls-row no-print">
+      <nav class="tabs" aria-label="أقسام الخطة">
+        <button data-tab="playbook" onclick="switchTab('playbook')" class="tab-btn active">الخطة اليومية</button>
+        <button data-tab="exams" onclick="switchTab('exams')" class="tab-btn">الامتحانات وملفات الدرايف</button>
+        <button data-tab="circle" onclick="switchTab('circle')" class="tab-btn">مشاركة التقدم مع صحابك</button>
+      </nav>
+
+      <div id="filterBar" class="filters">
+        <button data-filter="all" onclick="setFilter('all')" class="flt-btn active">الكل</button>
+        <button data-filter="blue" onclick="setFilter('blue')" class="flt-btn">تجهيز مسبق</button>
+        <button data-filter="sage" onclick="setFilter('sage')" class="flt-btn">منهج أساسي</button>
+        <button data-filter="ochre" onclick="setFilter('ochre')" class="flt-btn">مراجعة</button>
+        <button data-filter="terra" onclick="setFilter('terra')" class="flt-btn">أيام الامتحانات</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: Daily Checklist -->
+    <main id="view-playbook"></main>
+
+    <!-- TAB 2: Exams & Drive Guide -->
+    <main id="view-exams" class="hidden">
+      <div class="week-heading">
+        <h2>مواعيد الامتحانات</h2>
+        <span>10 امتحانات تحريرية · راجع رقم لجنتك ومقعدك الشخصي من نظام ابن الهيثم ليلة كل امتحان</span>
+      </div>
+      <div class="table-sheet">
+        <table>
+          <thead>
+            <tr>
+              <th>اليوم والتاريخ</th>
+              <th>الموعد</th>
+              <th>الكود</th>
+              <th>المقرر الدراسي</th>
+              <th>المبنى المقترح</th>
+              <th>المدة</th>
+              <th>ملاحظة الخطة</th>
+            </tr>
+          </thead>
+          <tbody id="examsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="week-heading">
+        <h2>دليل ملفات الدرايف لكل مادة</h2>
+        <span>روابط مباشرة لدرايف الدفعة ودرايف الزميل</span>
+      </div>
+      <div class="drive-links-bar no-print">
+        <a href="https://drive.google.com/drive/folders/1EzShXG2klF9DaxSZlnf52Nf-iyAJmRNd" target="_blank" rel="noopener" class="btn">فتح درايف الدفعة (3rd Special Chemistry)</a>
+        <a href="https://drive.google.com/drive/folders/1bH3QaRDW6plIaM2ZpGQvZOEwBnSMdKhJ" target="_blank" rel="noopener" class="btn">فتح درايف المذاكرة والملخصات (First Semester)</a>
+      </div>
+      <div id="guidesGrid" class="guides-grid"></div>
+    </main>
+
+    <!-- TAB 3: Friends Progress Circle -->
+    <main id="view-circle" class="hidden">
+      <div class="circle-grid">
+        <section class="panel">
+          <h2>شارك تقدمك مع صحابك</h2>
+          <p class="desc">اكتب اسمك أو لقبك (بيتحفظ على جهازك بس)، وانسخ رسالة واتساب أو رابط تقدمك عشان تشجعوا بعض من غير تسجيل دخول.</p>
+          <div class="field">
+            <label for="nicknameInput">اسمك في لوحة المذاكرة</label>
+            <input id="nicknameInput" type="text" maxlength="28" placeholder="مثلاً: محمد أو عمر أو طالب كيمياء" oninput="saveNickname(this.value)" />
+          </div>
+          <div class="share-actions">
+            <button class="btn btn-primary" onclick="copyWhatsAppText()">نسخ ملخص للواتساب</button>
+            <button class="btn" onclick="copyShareLink()">نسخ رابط مقارنة التقدم</button>
+          </div>
+          <div id="shareToast" class="toast" role="status"></div>
+        </section>
+
+        <section class="panel">
+          <h2>لوحة تقدم المجموعة</h2>
+          <p class="desc">كل ما صاحبك يبعتلك رابط تقدمه وتفتحه، بيتضاف هنا تلقائياً عشان تتابعوا بعض وتكملوا سوا.</p>
+          <div id="friendsList"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>جامعة حلوان · كلية العلوم · كيمياء خاصة (الفرقة الثالثة) · تأكد دائماً من ابن الهيثم ليلة كل امتحان</span>
+      <span class="mono">TERM 1 · 2026–2027</span>
+    </footer>
+  </div>
+
+  <script>
+    const WEEKS = [
+      {
+        label: "الأسبوع الأول · 14 – 20 ديسمبر 2026",
+        sub: "تقفيل النانو بهدوء، وتخفيف Micro Analysis مبكراً، ثم التركيز على Spectro II و Kinetics",
+        days: [
+          { id:"d01", iso:"2026-12-14", date:"14 DEC", day:"الإثنين", tone:"blue", tag:"تجهيز مسبق", title:"Nanoscience — تقفيل المتبقي", am:"إنهاء المحاضرات المتبقية بعد أول 2–3 محاضرات + فيديوهات XRD و XRF", pm:"ملخص هادئ من صفحتين لليلة 3 يناير + حل أسئلة سابقة (100% جاهز)" },
+          { id:"d02", iso:"2026-12-15", date:"15 DEC", day:"الثلاثاء", tone:"blue", tag:"بداية هادئة", title:"Micro Analysis (1–2) + تنفّس", am:"محاضرة 1 + محاضرة 2 من ملفات PPTX (أو الشيت مباشرة لو نزل)", pm:"مراجعة خفيفة لما تمت مذاكرته + مساء هادئ للراحة وتجديد النشاط" },
+          { id:"d03", iso:"2026-12-16", date:"16 DEC", day:"الأربعاء", tone:"blue", tag:"تجهيز مسبق", title:"Micro Analysis (3–4)", am:"محاضرة 3 + محاضرة 4 وتجميع الخطوات الأساسية (4/6 جاهز)", pm:"لو نزل شيت دكتور المايكرو نكتفي به ونوفر وقت المساء للراحة" },
+          { id:"d04", iso:"2026-12-17", date:"17 DEC", day:"الخميس", tone:"sage", tag:"منهج أساسي", title:"Spectro II (1–2)", am:"محاضرة 1 + ملخص رحمة خالد + فيديو الشرح عند الحاجة", pm:"محاضرة 2 + تثبيت القوانين الأساسية بأسلوب هادئ" },
+          { id:"d05", iso:"2026-12-18", date:"18 DEC", day:"الجمعة", tone:"sage", tag:"منهج أساسي", title:"Spectro II (3–5)", am:"محاضرة 3 + محاضرة 4 مع تدوين أهم المقارنات", pm:"النصف الأول من محاضرة 5 + مراجعة خفيفة لما سبق" },
+          { id:"d06", iso:"2026-12-19", date:"19 DEC", day:"السبت", tone:"sage", tag:"منهج أساسي", title:"Spectro II (5–7)", am:"إنهاء محاضرة 5 + محاضرة 6 بالكامل", pm:"محاضرة 7 + ورقة واحدة مجمّعة لكل القوانين والأجهزة" },
+          { id:"d07", iso:"2026-12-20", date:"20 DEC", day:"الأحد", tone:"sage", tag:"شبه جاهزة", title:"Chemical Kinetics (تقفيل)", am:"إنهاء آخر محاضرة أو اثنتين (Complex & Enzymatic + Lec 6)", pm:"مراجعة مرتّبة من ملخص Ali Zahran + قوانين الرتب" }
+        ]
+      },
+      {
+        label: "الأسبوع الثاني · 21 – 27 ديسمبر 2026",
+        sub: "مراجعة امتحاني 23/12، ثم تجهيز هادئ للـ Catalysis وبدء Physical Organic",
+        days: [
+          { id:"d08", iso:"2026-12-21", date:"21 DEC", day:"الإثنين", tone:"ochre", tag:"مراجعة", title:"Spectro II — مراجعة وحل", am:"مرور هادئ على المحاضرات 1–7 والرسومات المهمة", pm:"حل Questions for Midterm 2026 + أفكار الامتحانات السابقة" },
+          { id:"d09", iso:"2026-12-22", date:"22 DEC", day:"الثلاثاء", tone:"ochre", tag:"ليلة الامتحان", title:"Kinetics + Spectro لمسة أخيرة", am:"حل Final Kinetics 2024 + Midterms V2 + الكبسولة", pm:"مرور خفيف على ورقة قوانين Spectro + نوم مبكر ومريح" },
+          { id:"d10", iso:"2026-12-23", date:"23 DEC", day:"الأربعاء", tone:"terra", tag:"يوم امتحان", title:"Kinetics + Spectro II", am:"09:00 Kinetics ثم 10:00 Spectro II (راجع لجنتك على ابن الهيثم)", pm:"راحة كاملة بعد العودة — نوم وفصلان تام بدون أي مذاكرة" },
+          { id:"d11", iso:"2026-12-24", date:"24 DEC", day:"الخميس", tone:"blue", tag:"تجهيز مسبق", title:"Catalysis (1–2)", am:"Lec 1 Intro + Ch1 Part 2 + Ch2 Homogeneous Catalysis", pm:"حل VT-Quiz 1 & 2 المحلولة + مساء هادئ" },
+          { id:"d12", iso:"2026-12-25", date:"25 DEC", day:"الجمعة", tone:"sage", tag:"انتقال سلس", title:"Catalysis (3) + Physical Organic (1)", am:"Catalysis Lec 3 Heterogeneous + VT-Quiz 3 (4/6 جاهز)", pm:"بدء هادئ لـ Physical Organic: محاضرة 1 (ملف د. حنان)" },
+          { id:"d13", iso:"2026-12-26", date:"26 DEC", day:"السبت", tone:"sage", tag:"منهج أساسي", title:"Physical Organic (2–4)", am:"محاضرة 2 و 3 + Mechanisms 1–4 AA", pm:"Lecture 4-1 & 4-2 مع الفيديوهات (أو الشيت لو نزل)" },
+          { id:"d14", iso:"2026-12-27", date:"27 DEC", day:"الأحد", tone:"sage", tag:"منهج أساسي", title:"Physical Organic (5–6)", am:"محاضرة 5 (فيديوهات Lec5) + تثبيت المعادلات", pm:"محاضرة 6 (lec6.mp4) + تدريب خفيف على الميكانيزمات" }
+        ]
+      },
+      {
+        label: "الأسبوع الثالث · 28 ديسمبر – 3 يناير 2027",
+        sub: "إنهاء Physical Organic باريحية، وعبور يومي Catalysis و Micro Analysis بهدوء تام",
+        days: [
+          { id:"d15", iso:"2026-12-28", date:"28 DEC", day:"الإثنين", tone:"sage", tag:"منهج أساسي", title:"Physical Organic (7–8)", am:"محاضرة 7 (lec7.mp4) + محاضرة 8 بالكامل", pm:"تجميع الميكانيزمات في خريطة هادئة + مساحة راحة مساءً" },
+          { id:"d16", iso:"2026-12-29", date:"29 DEC", day:"الثلاثاء", tone:"ochre", tag:"ليلة الامتحان", title:"Physical Organic — مراجعة", am:"مراجعة شاملة للمحاضرات 1–8 أو شيت الدكتورة لو نزل", pm:"حل أسئلة سنوات سابقة + نوم بدري" },
+          { id:"d17", iso:"2026-12-30", date:"30 DEC", day:"الأربعاء", tone:"terra", tag:"يوم امتحان", title:"Physical Organic Chemistry", am:"مراجعة صباحية خفيفة حتى 12:30 ظ (الامتحان عصراً)", pm:"03:00 – 04:00 م (مبنى الكيمياء) ثم راحة مسائية", pmExam:true },
+          { id:"d18", iso:"2026-12-31", date:"31 DEC", day:"الخميس", tone:"sage", tag:"استكمال", title:"Micro (5–6) + Catalysis (4–5)", am:"Micro محاضرة 5 و 6 + Kjeldahl (أو شيت الدكتور لو نزل)", pm:"Catalysis Heterogeneous II + Enzyme Lec 5 (كلاهما مكتمل)" },
+          { id:"d19", iso:"2027-01-01", date:"01 JAN", day:"الجمعة", tone:"ochre", tag:"مراجعة", title:"Micro Revision + نانو خفيف", am:"Revision micro.pdf + حل Final & Mid Micro 2024", pm:"ساعة ونصف قراءة هادئة لملخص الـ Nanoscience الجاهز" },
+          { id:"d20", iso:"2027-01-02", date:"02 JAN", day:"السبت", tone:"ochre", tag:"ليلة امتحانين", title:"Catalysis + Micro مراجعة", am:"Revision Catalysis + VT Quizzes 4–5 + Final 2025", pm:"مرور خفيف على قوانين Micro + نوم مبكر" },
+          { id:"d21", iso:"2027-01-03", date:"03 JAN", day:"الأحد", tone:"terra", tag:"امتحانان", title:"Catalysis + Micro Analysis", am:"09:00 Catalysis · فاصل 5 ساعات للمراجعة · 03:00 Micro Analysis", pm:"06:30–10:00 م: قراءة ملخص النانو الجاهز فقط بدون أي جديد" }
+        ]
+      },
+      {
+        label: "الأسبوع الرابع · 4 – 10 يناير 2027",
+        sub: "امتحان النانو، ثم أسبوع متوازن ومريح للـ Transition Elements مع تمهيد خفيف للـ Bio",
+        days: [
+          { id:"d22", iso:"2027-01-04", date:"04 JAN", day:"الإثنين", tone:"terra", tag:"يوم امتحان", title:"Nanoscience & Nanotechnology", am:"08:30–10:30 ص: مراجعة أخيرة خفيفة لملخص النانو", pm:"12:00 – 02:00 م (مبنى الكيمياء) ثم راحة تامة مساءً", pmExam:true },
+          { id:"d23", iso:"2027-01-05", date:"05 JAN", day:"الثلاثاء", tone:"sage", tag:"منهج أساسي", title:"Transition I — Intro & VBT", am:"Lec 1 + ورقة التسمية و Common Ligands", pm:"Valence Bond Theory (Parts 1 & 2) + Board 1–2" },
+          { id:"d24", iso:"2027-01-06", date:"06 JAN", day:"الأربعاء", tone:"sage", tag:"منهج أساسي", title:"Transition I — CFT & Colors", am:"Crystal Field Theory (Parts 1 & 2) + Square Planar", pm:"Colors of Transition Metals + Spectrochemical Series" },
+          { id:"d25", iso:"2027-01-07", date:"07 JAN", day:"الخميس", tone:"sage", tag:"منهج أساسي", title:"Transition I — Groups & Trans", am:"مجموعات Scandium / Vanadium / Chromium / Iron", pm:"Trans Effect & Stability + Board 5–6" },
+          { id:"d26", iso:"2027-01-08", date:"08 JAN", day:"الجمعة", tone:"blue", tag:"تمهيد مريح", title:"Bio (Proteins) + تمارين Trans", am:"3 ساعات هادئة: Bio Lec 1 Proteins + ملخص علي زهران", pm:"حل أسئلة وامتحانات سابقة Transition + راحة مسائية" },
+          { id:"d27", iso:"2027-01-09", date:"09 JAN", day:"السبت", tone:"ochre", tag:"ليلة الامتحان", title:"Transition I — مراجعة شاملة", am:"مرور مرتب على Board 1–6 + ملخصات Emma والألوان", pm:"حل نماذج الفاينال + نوم مبكر" },
+          { id:"d28", iso:"2027-01-10", date:"10 JAN", day:"الأحد", tone:"terra", tag:"يوم امتحان", title:"Transition Elements I", am:"09:00 – 11:00 ص (مبنى النبات) ثم راحة 3 ساعات", pm:"بدء Biochemistry: Lecture 2 Carbohydrates (CHO v3)" }
+        ]
+      },
+      {
+        label: "الأسبوع الخامس · 11 – 17 يناير 2027",
+        sub: "Biochemistry (4 محاضرات فقط مؤكدة)، ثم أسبوع خفيف لـ Effective Planning و Stereo",
+        days: [
+          { id:"d29", iso:"2027-01-11", date:"11 JAN", day:"الإثنين", tone:"sage", tag:"منهج أساسي", title:"Biochemistry I (Lipids + Vit)", am:"Lecture 3 Lipids v2 + حل MCQ Lipids by M.H", pm:"Lecture 4 Vitamins v2 (آخر محاضرة مؤكدة) + chain api" },
+          { id:"d30", iso:"2027-01-12", date:"12 JAN", day:"الثلاثاء", tone:"ochre", tag:"ليلة الامتحان", title:"Biochemistry I — مراجعة وحل", am:"مراجعة المحاضرات الأربعة (البروتين جاهز من 8 يناير)", pm:"حل Final Bio 2024 + 2022 + 2021 + Robin MCQs" },
+          { id:"d31", iso:"2027-01-13", date:"13 JAN", day:"الأربعاء", tone:"terra", tag:"يوم امتحان", title:"Biochemistry I", am:"09:00 – 11:00 ص (مبنى النبات)", pm:"راحة واستشفاء كامل بعد أسبوع المواد الدسمة" },
+          { id:"d32", iso:"2027-01-14", date:"14 JAN", day:"الخميس", tone:"blue", tag:"تقفيل هادئ", title:"Stereochemistry (آخر 1–2 محاضرة)", am:"إنهاء المتبقي (Carbohydrate Stereo / Reactions / Conf. 2)", pm:"تصفح خفيف لملف Effective Planning + مساء للراحة" },
+          { id:"d33", iso:"2027-01-15", date:"15 JAN", day:"الجمعة", tone:"sage", tag:"مادة خفيفة", title:"Effective Planning", am:"قراءة وفهم Effective planning final.pdf (ملف واحد 651 KB)", pm:"تلخيص أهم التعريفات والخطوات + راحة مسائية" },
+          { id:"d34", iso:"2027-01-16", date:"16 JAN", day:"السبت", tone:"ochre", tag:"ليلة الامتحان", title:"Effective Planning — مراجعة", am:"مراجعة هادئة للملخص والتعريفات والنماذج", pm:"استراحة كاملة ونوم بدري" },
+          { id:"d35", iso:"2027-01-17", date:"17 JAN", day:"الأحد", tone:"terra", tag:"يوم امتحان", title:"Effective Planning", am:"09:00 – 11:00 ص (مبنى النبات)", pm:"راحة + نظرة سريعة على خريطة Stereochemistry" }
+        ]
+      },
+      {
+        label: "الأسبوع السادس · 18 – 20 يناير 2027",
+        sub: "ختام هادئ ومتزن بمراجعة يومين للـ Stereochemistry",
+        days: [
+          { id:"d36", iso:"2027-01-18", date:"18 JAN", day:"الإثنين", tone:"ochre", tag:"مراجعة 1/2", title:"Stereochemistry — الأساسيات", am:"مراجعة Lec 1–2 (Config/Geometric · R/S · E/Z)", pm:"مراجعة Optical Isomerism + Conformation 1 & 2" },
+          { id:"d37", iso:"2027-01-19", date:"19 JAN", day:"الثلاثاء", tone:"ochre", tag:"ليلة الختام", title:"Stereochemistry — التفاعلات", am:"مراجعة Reactions + Stereochemistry of Carbohydrate", pm:"حل ميدتيرمات وامتحانات سابقة + نوم هادئ" },
+          { id:"d38", iso:"2027-01-20", date:"20 JAN", day:"الأربعاء", tone:"terra", tag:"الامتحان الأخير", title:"Stereochemistry", am:"09:00 – 11:00 ص (مبنى النبات)", pm:"ختام الترم الأول — بالتوفيق وإجازة سعيدة للدفعة كلها" }
+        ]
+      }
+    ];
+
+    const ALL_DAYS = WEEKS.flatMap(w => w.days);
+
+    const EXAMS = [
+      { date:"23/12", day:"الأربعاء", time:"09:00–10:00 AM", dur:"1 ساعة", code:"Chm3105", name:"Chemical Kinetics", hall:"مبنى النبات (133ن)", note:"متبقي 1–2 محاضرة", tone:"sage" },
+      { date:"23/12", day:"الأربعاء", time:"10:00–11:00 AM", dur:"1 ساعة", code:"Chm3101", name:"Spectrophotometric Analysis II", hall:"مبنى النبات (133ن)", note:"7 محاضرات · نفس اليوم", tone:"blue" },
+      { date:"30/12", day:"الأربعاء", time:"03:00–04:00 PM", dur:"1 ساعة", code:"Chm3113", name:"Physical Organic Chemistry", hall:"مبنى الكيمياء (234ك)", note:"8 محاضرات (أو الشيت لو نزل)", tone:"blue" },
+      { date:"03/01", day:"الأحد", time:"09:00–10:00 AM", dur:"1 ساعة", code:"Chm3107", name:"Catalysis", hall:"مبنى النبات (133ن)", note:"6 ملفات · تجهيز 24–25/12", tone:"terra" },
+      { date:"03/01", day:"الأحد", time:"03:00–05:00 PM", dur:"ساعتان", code:"Chm3123", name:"Micro Analysis", hall:"مبنى النبات (133ن)", note:"6 محاضرات (أو الشيت لو نزل)", tone:"terra" },
+      { date:"04/01", day:"الإثنين", time:"12:00–02:00 PM", dur:"ساعتان", code:"Chm2115", name:"Nanoscience & Nanotechnology", hall:"مبنى الكيمياء (237ك)", note:"مذاكر 2–3 · تقفيل 14/12", tone:"blue" },
+      { date:"10/01", day:"الأحد", time:"09:00–11:00 AM", dur:"ساعتان", code:"Chm3103", name:"Transition Elements I", hall:"مبنى النبات (133ن)", note:"5–6 محاضرات · فجوة 5 أيام", tone:"sage" },
+      { date:"13/01", day:"الأربعاء", time:"09:00–11:00 AM", dur:"ساعتان", code:"BCh3109", name:"Biochemistry I", hall:"مبنى النبات (133ن)", note:"4 محاضرات فقط (مؤكدة)", tone:"ochre" },
+      { date:"17/01", day:"الأحد", time:"09:00–11:00 AM", dur:"ساعتان", code:"Fre3131", name:"Effective Planning", hall:"مبنى النبات (131ن)", note:"ملف واحد (651 KB)", tone:"sage" },
+      { date:"20/01", day:"الأربعاء", time:"09:00–11:00 AM", dur:"ساعتان", code:"Chm3111", name:"Stereochemistry", hall:"مبنى النبات (133ن)", note:"متبقي 1–2 محاضرة", tone:"sage" }
+    ];
+
+    const GUIDES = [
+      { code:"Chm3105", name:"Chemical Kinetics", body:"المتبقي: Complex & Enzymatic + Lec 6 · الملخصات: Ali Zahran Guide + الكبسولة · الحل: Final 2024 + Midterms V2" },
+      { code:"Chm3101", name:"Spectrophotometric Analysis II", body:"المحاضرات: lecture 1 → 7 + فيديوهات Lec1–6 · الملخصات: رحمة خالد (1–3) · الحل: Midterm 2026 Questions" },
+      { code:"Chm3113", name:"Physical Organic Chemistry", body:"المحاضرات: lecture 1–3 (د. حنان) + 4-1 & 4-2 + 5–8 + Mechanisms AA · (لو الدكتورة نزّلت شيت نكتفي به)" },
+      { code:"Chm3107", name:"Catalysis", body:"الملفات: Lec 1 + Ch1 Pt2 + Ch2 Homo + Lec 3 Hetero + Pt2 + Lec 5 Enzyme · الحل: VT-Quiz 1–5 + Final 2025" },
+      { code:"Chm3123", name:"Micro Analysis", body:"المحاضرات: lecture 1 → 6 (PPTX) + Kjeldahl · المراجعة: Revision micro.pdf + Final 2024 · (لو نزل شيت نكتفي به)" },
+      { code:"Chm2115", name:"Nanoscience & Nanotechnology", body:"أول 2–3 محاضرات جاهزين · المتبقي + فيديوهات XRD/XRF + ملخصات Ali Zahran & Tamem" },
+      { code:"Chm3103", name:"Transition Elements I", body:"الفيديوهات: Lec1 + VBT (1&2) + CFT (1&2) + Groups · الأوراق: Board 1–6 + Colors + Spectrochemical + Trans Effect" },
+      { code:"BCh3109", name:"Biochemistry I", body:"4 محاضرات فقط (مؤكدة): Proteins (2 parts) + CHO + Lipids + Vitamins + chain api · الحل: Finals 2021–2024 + MCQs" },
+      { code:"Fre3131", name:"Effective Planning", body:"ملف نهائي واحد على درايف الدفعة: Effective planning final.pdf (651 KB)" },
+      { code:"Chm3111", name:"Stereochemistry", body:"المحاضرات: Intro + Config/Geom + Optical + Conformation 1&2 + Carb Stereo + Reactions + ميدتيرمات سابقة" }
+    ];
+
+    const STORE_CHECKED = 'chem3_shared_checked_v1';
+    const STORE_NICK = 'chem3_shared_nick_v1';
+    const STORE_FRIENDS = 'chem3_shared_friends_v1';
+    const STORE_THEME = 'chem3_theme_v1';
+
+    let checked = {};
+    let friends = [];
+    let nickname = '';
+    let activeFilter = 'all';
+
+    try { checked = JSON.parse(localStorage.getItem(STORE_CHECKED) || '{}'); } catch(e) {}
+    try { friends = JSON.parse(localStorage.getItem(STORE_FRIENDS) || '[]'); } catch(e) {}
+    try { nickname = localStorage.getItem(STORE_NICK) || ''; } catch(e) {}
+
+    // Theme management
+    const SUN_PATH = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+    const MOON_PATH = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('themeIcon').innerHTML = isDark ? SUN_PATH : MOON_PATH;
+      document.getElementById('themeLabel').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(STORE_THEME, next); } catch(e) {}
+      syncThemeUI();
+    }
+
+    function getStats(mapObj) {
+      const total = ALL_DAYS.length * 2;
+      let done = 0;
+      let lastTitle = '';
+      for (const d of ALL_DAYS) {
+        if (mapObj[d.id + '_am']) { done++; lastTitle = d.date + ' — ' + d.title; }
+        if (mapObj[d.id + '_pm']) { done++; lastTitle = d.date + ' — ' + d.title; }
+      }
+      return { done, total, pct: Math.round((done / total) * 100), lastTitle };
+    }
+
+    function updateProgress() {
+      const st = getStats(checked);
+      document.getElementById('progressPct').textContent = st.pct + '%';
+      document.getElementById('progressCount').textContent = `${st.done} من ${st.total} جلسة`;
+      document.getElementById('progressFill').style.width = st.pct + '%';
+      document.getElementById('progressBarWrap').setAttribute('aria-valuenow', String(st.pct));
+      renderFriends();
+    }
+
+    function toggleTask(key) {
+      checked[key] = !checked[key];
+      try { localStorage.setItem(STORE_CHECKED, JSON.stringify(checked)); } catch(e) {}
+      updateProgress();
+      renderPlaybook();
+    }
+
+    function resetProgress() {
+      if (!confirm('هل تريد تصفير كل الجلسات المحددة؟')) return;
+      checked = {};
+      try { localStorage.setItem(STORE_CHECKED, JSON.stringify(checked)); } catch(e) {}
+      updateProgress();
+      renderPlaybook();
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function renderPlaybook() {
+      const root = document.getElementById('view-playbook');
+      const today = todayISO();
+      let html = '';
+
+      for (const w of WEEKS) {
+        const visibleDays = w.days.filter(d => activeFilter === 'all' || d.tone === activeFilter);
+        if (!visibleDays.length) continue;
+        html += `<div class="week-heading"><h2>${w.label}</h2><span>${w.sub}</span></div><div class="days-stack">`;
+        for (const d of visibleDays) {
+          const amDone = !!checked[d.id + '_am'];
+          const pmDone = !!checked[d.id + '_pm'];
+          const isToday = d.iso === today;
+          const amLbl = d.pmExam ? 'قبل الامتحان' : (d.tone === 'terra' ? 'الامتحان' : 'الفترة الصباحية');
+          const pmLbl = d.pmExam ? 'الامتحان' : (d.tone === 'terra' ? 'بعد الامتحان' : 'الفترة المسائية');
+          html += `
+            <article class="day-card tone-${d.tone} ${isToday ? 'is-today' : ''}">
+              <div class="day-header">
+                <div class="day-ident">
+                  <span class="day-date-lbl"><strong>${d.day}</strong> · <span class="mono">${d.date}</span></span>
+                  <span class="day-title">${d.title}</span>
+                  ${isToday ? '<span class="tag sage">اليوم</span>' : ''}
+                </div>
+                <span class="tag ${d.tone}">${d.tag}</span>
+              </div>
+              <div class="slots-grid">
+                <label class="slot-label ${amDone ? 'done' : ''}">
+                  <input type="checkbox" ${amDone ? 'checked' : ''} onchange="toggleTask('${d.id}_am')" />
+                  <span class="slot-body"><span class="slot-k">${amLbl}</span>${d.am}</span>
+                </label>
+                <label class="slot-label ${pmDone ? 'done' : ''}">
+                  <input type="checkbox" ${pmDone ? 'checked' : ''} onchange="toggleTask('${d.id}_pm')" />
+                  <span class="slot-body"><span class="slot-k">${pmLbl}</span>${d.pm}</span>
+                </label>
+              </div>
+            </article>`;
+        }
+        html += `</div>`;
+      }
+      root.innerHTML = html;
+    }
+
+    function renderExamsAndGuides() {
+      document.getElementById('examsBody').innerHTML = EXAMS.map(e => `
+        <tr>
+          <td><strong>${e.day}</strong> <span class="mono" style="margin-right:6px; color:var(--ink-muted);">${e.date}</span></td>
+          <td class="mono">${e.time}</td>
+          <td class="mono" style="color:var(--ink-muted);">${e.code}</td>
+          <td><strong>${e.name}</strong></td>
+          <td>${e.hall}</td>
+          <td>${e.dur}</td>
+          <td><span class="tag ${e.tone}">${e.note}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('guidesGrid').innerHTML = GUIDES.map(g => `
+        <div class="guide-card">
+          <div class="guide-top">
+            <h3>${g.name}</h3>
+            <span class="mono" style="font-size:12px; color:var(--ink-muted);">${g.code}</span>
+          </div>
+          <p>${g.body}</p>
+        </div>
+      `).join('');
+    }
+
+    // Study Circle / Friends Sharing (zero-backend URL snapshot!)
+    function saveNickname(val) {
+      nickname = val.trim();
+      try { localStorage.setItem(STORE_NICK, nickname); } catch(e) {}
+      renderFriends();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('shareToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    function buildShareUrl() {
+      const st = getStats(checked);
+      const name = nickname || 'طالب كيمياء خاصة';
+      const payload = encodeURIComponent(JSON.stringify({ n: name, d: st.done, t: st.total, p: st.pct, u: Date.now() }));
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?friend=${payload}`;
+    }
+
+    function copyWhatsAppText() {
+      const st = getStats(checked);
+      const name = nickname ? `(${nickname}) ` : '';
+      const url = buildShareUrl();
+      const msg = [
+        `تقدمي في خطة امتحانات كيمياء خاصة ${name}:`,
+        `الإنجاز: ${st.done} من ${st.total} جلسة (${st.pct}%)`,
+        st.lastTitle ? `آخر إنجاز: ${st.lastTitle}` : 'بدأت الخطة للتو!',
+        `اضغط على الرابط عشان تضيفني في لوحة التقدم وتشاركني تقدمك:`,
+        url
+      ].join('\n');
+      copyText(msg, 'تم نسخ رسالة الواتساب — الصقها في جروب صحابك!');
+    }
+
+    function copyShareLink() {
+      copyText(buildShareUrl(), 'تم نسخ رابط مشاركة تقدمك — ابعته لصاحبك!');
+    }
+
+    function checkIncomingFriend() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get('friend');
+        if (!raw) return;
+        const data = JSON.parse(decodeURIComponent(raw));
+        if (!data || typeof data.n !== 'string' || typeof data.p !== 'number') return;
+        const cleanName = data.n.slice(0, 28);
+        const idx = friends.findIndex(f => f.n === cleanName);
+        const entry = { n: cleanName, d: Number(data.d) || 0, t: Number(data.t) || 76, p: Math.min(100, Math.max(0, Number(data.p) || 0)), u: Date.now() };
+        if (idx >= 0) friends[idx] = entry;
+        else friends.push(entry);
+        localStorage.setItem(STORE_FRIENDS, JSON.stringify(friends));
+        document.getElementById('importText').textContent = `تمت إضافة/تحديث تقدم "${cleanName}" (${entry.p}%) في لوحة المجموعة.`;
+        document.getElementById('importBanner').classList.add('show');
+        // Clean URL without reload
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch(e) {}
+    }
+
+    function removeFriend(name) {
+      friends = friends.filter(f => f.n !== name);
+      try { localStorage.setItem(STORE_FRIENDS, JSON.stringify(friends)); } catch(e) {}
+      renderFriends();
+    }
+
+    function renderFriends() {
+      const box = document.getElementById('friendsList');
+      const me = getStats(checked);
+      const list = [
+        { n: (nickname || 'أنت') + ' (جهازك)', d: me.done, t: me.total, p: me.pct, isMe: true },
+        ...friends
+      ].sort((a, b) => b.p - a.p);
+
+      box.innerHTML = list.map(f => `
+        <div class="friend-row">
+          <div class="friend-top">
+            <span class="friend-name">${escapeHtml(f.n)}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="friend-meta mono">${f.d}/${f.t} · ${f.p}%</span>
+              ${f.isMe ? '' : `<button class="remove-btn" onclick="removeFriend('${escapeAttr(f.n)}')">حذف</button>`}
+            </div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${f.p}%"></div></div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/'/g, "\\'");
+    }
+
+    function switchTab(tab) {
+      ['playbook', 'exams', 'circle'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.getElementById('filterBar').classList.toggle('hidden', tab !== 'playbook');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    }
+
+    function setFilter(f) {
+      activeFilter = f;
+      document.querySelectorAll('.flt-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+      renderPlaybook();
+    }
+
+    // Boot
+    document.getElementById('nicknameInput').value = nickname;
+    syncThemeUI();
+    checkIncomingFriend();
+    renderPlaybook();
+    renderExamsAndGuides();
+    updateProgress();
+  </script>
+</body>
+</html>
